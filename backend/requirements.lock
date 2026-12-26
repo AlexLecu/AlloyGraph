@@ -34,7 +34,7 @@ aiofiles==24.1.0
     #   crewai
 aiohappyeyeballs==2.7.1
     # via aiohttp
-aiohttp==3.14.3
+aiohttp==3.14.5
     # via
     #   instructor
     #   kubernetes
@@ -57,7 +57,9 @@ anyio==4.14.2
     #   asyncer
     #   groq
     #   httpx
+    #   httpx2
     #   jupyter-server
+    #   litellm
     #   mcp
     #   openai
     #   sse-starlette
@@ -89,7 +91,7 @@ attrs==26.1.0
     #   cyclopts
     #   jsonschema
     #   referencing
-authlib==1.7.2
+authlib==1.10.0
     # via weaviate-client
 babel==2.18.0
     # via jupyterlab-server
@@ -103,26 +105,33 @@ beautifulsoup4==4.13.5
     #   nbconvert
 bidict==0.23.1
     # via python-socketio
-bleach==6.4.0
-    # via nbconvert
 blinker==1.9.0
     # via flask
+boto3==1.45.8
+    # via litellm
+botocore==1.45.8
+    # via
+    #   boto3
+    #   s3transfer
 build==1.5.0
     # via chromadb
+cachetools==7.3.6
+    # via litellm
 cel-python==0.5.0
     # via crewai
-certifi==2026.7.22
+certifi==2026.11.20
     # via
     #   crewai-cli
     #   httpcore
     #   httpx
     #   kubernetes
+    #   litellm
     #   requests
 cffi==2.1.1
     # via
     #   argon2-cffi-bindings
     #   cryptography
-chainlit==2.11.1
+chainlit==2.12.0
     # via -r backend/requirements.txt
 charset-normalizer==3.5.1
     # via
@@ -207,9 +216,10 @@ fastjsonschema==2.22.2
     # via nbformat
 fastuuid==0.14.0
     # via litellm
-filelock==3.32.3
+filelock==4.7.0
     # via
     #   huggingface-hub
+    #   litellm
     #   together
 filetype==1.2.0
     # via chainlit
@@ -247,12 +257,19 @@ gunicorn==26.1.0
 h11==0.16.0
     # via
     #   httpcore
+    #   httpcore2
     #   uvicorn
     #   wsproto
+h2==4.4.1
+    # via httpx
 hf-xet==1.6.0
     # via huggingface-hub
+hpack==4.2.0
+    # via h2
 httpcore==1.0.9
     # via httpx
+httpcore2==2.18.2
+    # via httpx2
 httptools==0.8.0
     # via uvicorn
 httpx==0.28.1
@@ -264,7 +281,6 @@ httpx==0.28.1
     #   crewai-core
     #   groq
     #   huggingface-hub
-    #   jupyterlab
     #   litellm
     #   literalai
     #   mcp
@@ -274,12 +290,19 @@ httpx==0.28.1
     #   weaviate-client
 httpx-sse==0.4.3
     # via mcp
+httpx2==2.18.2
+    # via jupyterlab
 huggingface-hub==1.28.0
-    # via tokenizers
+    # via
+    #   litellm
+    #   tokenizers
+hyperframe==6.2.1
+    # via h2
 idna==3.19
     # via
     #   anyio
     #   httpx
+    #   httpx2
     #   jsonschema
     #   requests
     #   yarl
@@ -320,10 +343,13 @@ jiter==0.14.0
     #   instructor
     #   openai
 jmespath==1.1.0
-    # via cel-python
+    # via
+    #   boto3
+    #   botocore
+    #   cel-python
 joblib==1.5.3
     # via scikit-learn
-joserfc==1.7.4
+joserfc==1.8.0
     # via authlib
 json-repair==0.60.1
     # via crewai
@@ -345,7 +371,7 @@ jsonschema==4.26.0
     #   nbformat
 jsonschema-specifications==2025.9.1
     # via jsonschema
-jupyter-builder==1.2.2
+jupyter-builder==1.4.0
     # via
     #   jupyterlab
     #   notebook
@@ -368,7 +394,7 @@ jupyter-events==0.12.1
     # via jupyter-server
 jupyter-lsp==2.3.1
     # via jupyterlab
-jupyter-server==2.20.0
+jupyter-server==2.21.3
     # via
     #   jupyter-lsp
     #   jupyterlab
@@ -377,11 +403,11 @@ jupyter-server==2.20.0
     #   notebook-shim
 jupyter-server-terminals==0.5.4
     # via jupyter-server
-jupyterlab==4.6.3
+jupyterlab==4.7.0
     # via notebook
 jupyterlab-pygments==0.3.0
     # via nbconvert
-jupyterlab-server==2.28.0
+jupyterlab-server==2.29.0
     # via
     #   jupyterlab
     #   notebook
@@ -401,13 +427,13 @@ lazify==0.4.0
     # via chainlit
 linkify-it-py==2.1.0
     # via markdown-it-py
-litellm==1.97.0
+litellm==1.115.1
     # via -r backend/requirements.txt
 literalai==0.1.201
     # via chainlit
 lxml==6.1.2
     # via python-docx
-mako==1.4.1
+mako==1.4.3
     # via alembic
 markdown-it-py==4.2.0
     # via
@@ -439,7 +465,7 @@ mistune==3.3.4
     # via nbconvert
 mmh3==5.2.1
     # via chromadb
-multidict==6.7.1
+multidict==7.3.0
     # via
     #   aiohttp
     #   yarl
@@ -449,7 +475,7 @@ narwhals==2.24.0
     # via scikit-learn
 nbclient==0.11.0
     # via nbconvert
-nbconvert==7.17.1
+nbconvert==7.18.0
     # via jupyter-server
 nbformat==5.11.1
     # via
@@ -460,7 +486,7 @@ nest-asyncio==1.6.0
     # via chainlit
 nest-asyncio2==1.7.2
     # via ipykernel
-notebook==7.6.2
+notebook==7.7.0
     # via -r backend/requirements.txt
 notebook-shim==0.2.4
     # via
@@ -477,7 +503,7 @@ numpy==2.5.2
     #   scikit-learn
     #   scipy
     #   xgboost
-oauthlib==3.3.1
+oauthlib==4.0.1
     # via requests-oauthlib
 ollama==0.6.2
     # via -r backend/requirements.txt
@@ -767,7 +793,7 @@ opentelemetry-util-http==0.63b1
     #   opentelemetry-instrumentation-urllib3
 optuna==4.9.0
     # via -r backend/requirements.txt
-orjson==3.12.0
+orjson==3.13.0
     # via chromadb
 overrides==7.7.0
     # via chromadb
@@ -787,6 +813,7 @@ packaging==26.3
     #   jupyterlab
     #   jupyterlab-server
     #   lancedb
+    #   litellm
     #   literalai
     #   marshmallow
     #   nbconvert
@@ -810,7 +837,7 @@ pendulum==3.2.0
     # via cel-python
 pexpect==4.9.0
     # via ipython
-pillow==12.3.0
+pillow==13.0.0
     # via pdfplumber
 platformdirs==4.11.3
     # via
@@ -895,7 +922,7 @@ pygments==2.21.0
     #   rich
     #   rich-rst
     #   textual
-pyjwt==2.13.0
+pyjwt==2.15.1
     # via
     #   chainlit
     #   crewai
@@ -917,6 +944,7 @@ pytest==9.1.1
 python-dateutil==2.9.0.post0
     # via
     #   arrow
+    #   botocore
     #   jupyter-client
     #   kubernetes
     #   lance-namespace-urllib3-client
@@ -953,6 +981,7 @@ pyyaml==6.0.3
     #   huggingface-hub
     #   jupyter-events
     #   kubernetes
+    #   litellm
     #   optuna
     #   uvicorn
 pyzmq==27.1.0
@@ -1014,6 +1043,8 @@ rpds-py==2026.6.3
     # via
     #   jsonschema
     #   referencing
+s3transfer==0.19.5
+    # via boto3
 scikit-learn==1.9.0
     # via -r backend/requirements.txt
 scipy==1.18.0
@@ -1038,7 +1069,7 @@ sniffio==1.3.1
     #   groq
     #   openai
     #   together
-soupsieve==2.9.2
+soupsieve==4.1.6
     # via beautifulsoup4
 sparqlwrapper==2.0.0
     # via -r backend/requirements.txt
@@ -1075,8 +1106,6 @@ tiktoken==0.12.0
     # via
     #   crewai-tools
     #   litellm
-tinycss2==1.5.1
-    # via bleach
 together==2.31.0
     # via -r backend/requirements.txt
 tokenizers==0.23.1
@@ -1094,7 +1123,7 @@ tomli-w==1.1.0
     # via
     #   crewai
     #   crewai-cli
-tornado==6.5.8
+tornado==6.6.2
     # via
     #   ipykernel
     #   jupyter-client
@@ -1126,6 +1155,12 @@ traitlets==5.16.1
     #   nbclient
     #   nbconvert
     #   nbformat
+truststore==0.10.5
+    # via
+    #   httpcore2
+    #   httpx2
+turbohtml==1.18.1
+    # via nbconvert
 typer==0.27.1
     # via
     #   chromadb
@@ -1142,14 +1177,17 @@ typing-extensions==4.16.0
     #   alembic
     #   anyio
     #   asyncer
+    #   authlib
     #   beautifulsoup4
     #   chromadb
     #   fastapi
     #   groq
     #   grpcio
+    #   httpx2
     #   huggingface-hub
     #   jupyter-client
     #   lance-namespace-urllib3-client
+    #   litellm
     #   mcp
     #   openai
     #   opentelemetry-api
@@ -1183,8 +1221,9 @@ uc-micro-py==2.0.0
     # via linkify-it-py
 uri-template==1.3.0
     # via jsonschema
-urllib3==2.7.0
+urllib3==2.8.1
     # via
+    #   botocore
     #   kubernetes
     #   lance-namespace-urllib3-client
     #   requests
@@ -1209,17 +1248,13 @@ weaviate-client==4.23.0
     # via -r backend/requirements.txt
 webcolors==25.10.0
     # via jsonschema
-webencodings==0.6.1
-    # via
-    #   bleach
-    #   tinycss2
 websocket-client==1.9.0
     # via
     #   jupyter-server
     #   kubernetes
 websockets==17.0.1
     # via uvicorn
-werkzeug==3.1.8
+werkzeug==3.1.9
     # via
     #   flask
     #   flask-cors
@@ -1235,7 +1270,7 @@ wsproto==1.3.2
     # via simple-websocket
 xgboost==3.4.1
     # via -r backend/requirements.txt
-yarl==1.24.5
+yarl==1.25.1
     # via aiohttp
 youtube-transcript-api==1.2.4
     # via crewai-tools
