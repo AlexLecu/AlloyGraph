@@ -1,0 +1,32 @@
+# Known Python vulnerabilities that cannot be fixed yet (December 2026).
+# The security workflow skips them, so it only fails for new ones.
+# When a fix can be installed, update the package and delete its lines.
+
+# chromadb: no fixed release; also pinned by crewai
+PYSEC-2026-311
+PYSEC-2026-3813
+PYSEC-2026-3814
+PYSEC-2026-3815
+
+# mcp: pinned by crewai
+CVE-2026-115563
+CVE-2026-116684
+CVE-2026-116685
+CVE-2026-116686
+CVE-2026-59951
+
+# opentelemetry-api: pinned by crewai
+CVE-2026-114603
+CVE-2026-126360
+
+# orjson: no fixed release
+PYSEC-2026-4403
+PYSEC-2026-4404
+PYSEC-2026-4405
+PYSEC-2026-4406
+
+# pillow: no fixed release
+CVE-2026-137940
+
+# uv: pinned by crewai
+PYSEC-2026-4321

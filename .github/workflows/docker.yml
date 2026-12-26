@@ -1,0 +1,55 @@
+# Builds the images, runs the tests inside the backend image, and starts both containers.
+# The databases and the LLM are left out; the tests that need them do not run here.
+name: Docker
+
+on:
+  pull_request:
+    paths: &paths
+      - "backend/**"
+      - "frontend/**"
+      - "docker-compose.yml"
+      - ".github/workflows/docker.yml"
+  push:
+    branches: [main]
+    paths: *paths
+  schedule:
+    # Weekly: base images and unpinned packages change without a commit here
+    - cron: "47 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the images
+        run: |
+          docker build --pull -t alloygraph-backend backend
+          docker build --pull -t alloygraph-frontend frontend
+      - name: Run the tests with the packages of the backend image
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" -w /repo -e PYTHONDONTWRITEBYTECODE=1 alloygraph-backend \
+            python -m pytest -q -p no:cacheprovider \
+            backend/alloy_crew/tests/test_conformal_intervals.py \
+            backend/alloy_crew/tests/test_feature_engineering.py \
+            backend/alloy_crew/tests/test_metallurgy_validation.py \
+            backend/alloy_crew/tests/test_range_validation.py \
+            backend/alloy_crew/tests/test_step_1_ml_tool.py
+      - name: Start the backend and reach it through the frontend
+        run: |
+          docker network create smoke
+          docker run -d --name backend --network smoke alloygraph-backend
+          docker run -d --name frontend --network smoke -p 127.0.0.1:3000:80 alloygraph-frontend
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:3000/health
+          curl -fsS http://127.0.0.1:3000/ | grep -q '<div id="app"'
+      - name: Container logs
+        if: failure()
+        run: docker logs --tail 80 backend; docker logs --tail 40 frontend

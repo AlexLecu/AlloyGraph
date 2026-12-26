@@ -18,6 +18,8 @@ EVAL = os.path.join(ROOT, "evaluation", "prediction", "data")
 
 
 def scan(path):
+    if not os.path.exists(path):
+        pytest.skip(f"{os.path.basename(path)} is not in the repository")
     hits = []
     with open(path, encoding="utf-8") as fh:
         for line in fh:
