@@ -97,7 +97,7 @@ services:
   # WEAVIATE - Vector Database
   # ===========================================
   weaviate:
-    image: cr.weaviate.io/semitechnologies/weaviate:1.33.2
+    image: cr.weaviate.io/semitechnologies/weaviate:1.41.3
     container_name: alloygraph-weaviate
     command:
       - --host
