@@ -89,7 +89,7 @@ This will:
 | `frontend` | alloygraph-frontend | Vue.js app served by Nginx |
 | `backend` | alloygraph-backend | Flask API with CrewAI agents |
 | `pipeline` | alloygraph-backend | Data initialization (runs once) |
-| `weaviate` | weaviate:1.33.2 | Vector database |
+| `weaviate` | weaviate:1.41.3 | Vector database |
 | `graphdb` | graphdb:10.8.0 | RDF triplestore |
 | `t2v-transformers` | transformers-inference | Text embeddings |
 
