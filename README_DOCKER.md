@@ -90,7 +90,7 @@ This will:
 | `backend` | alloygraph-backend | Flask API with CrewAI agents |
 | `pipeline` | alloygraph-backend | Data initialization (runs once) |
 | `weaviate` | weaviate:1.41.3 | Vector database |
-| `graphdb` | graphdb:10.8.0 | RDF triplestore |
+| `graphdb` | graphdb:10.8.14 | RDF triplestore |
 | `t2v-transformers` | transformers-inference | Text embeddings |
 
 ## Common Commands
