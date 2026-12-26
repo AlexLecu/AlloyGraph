@@ -183,7 +183,7 @@ All data used in this project is publicly available. The complete archive (KG da
 |----------|-------|
 | 🐍 Backend | Python, Flask, CrewAI, XGBoost, scikit-learn, owlready2, rdflib |
 | 🖥️ Frontend | Vue.js, Nginx |
-| 🗄️ Databases | Weaviate 1.33, GraphDB 10.8 |
+| 🗄️ Databases | Weaviate 1.41, GraphDB 10.8 |
 | 🤖 LLM | Llama 3.3-70B via any OpenAI-compatible provider (currently DeepInfra); Ollama for local deployment |
 | 📐 Ontology | OWL 2 DL, HermiT reasoner, Protégé |
 
