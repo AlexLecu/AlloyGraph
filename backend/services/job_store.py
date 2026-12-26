@@ -89,6 +89,25 @@ def _connect():
     return conn
 
 
+def _enable_wal(conn, timeout=15.0):
+    """Switch the database to WAL, waiting for other workers doing the same.
+
+    Changing the journal mode can fail with "database is locked" at once,
+    without honouring the connection's busy timeout. On a fresh container the 4
+    gunicorn workers all get here together, and one failure there stops the
+    whole server ("Worker failed to boot"), so retry instead.
+    """
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            conn.execute("PRAGMA journal_mode=WAL")
+            return
+        except sqlite3.OperationalError as e:
+            if "locked" not in str(e) or time.monotonic() >= deadline:
+                raise
+            time.sleep(0.05)
+
+
 def init_db():
     """Create the schema and switch on WAL. Safe to call repeatedly."""
     global _initialised
@@ -101,7 +120,7 @@ def init_db():
             # readers do not block the writer and vice versa. It is a property
             # of the database file, so setting it once is enough, but it is
             # cheap and idempotent to assert on every start.
-            conn.execute("PRAGMA journal_mode=WAL")
+            _enable_wal(conn)
             conn.execute("PRAGMA synchronous=NORMAL")
             conn.execute(
                 """
